@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CBT Admin Panel</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;padding:20px}
+.box{max-width:800px;margin:auto;background:white;padding:20px;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #ddd;padding:8px;text-align:left}
+th{background:#2c3e50;color:white}
+button{padding:8px 12px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>CBT Admin Panel</h2>
+
+<button onclick="loadResults()">Refresh</button>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Mark</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+
+<script>
+function loadResults(){
+fetch("results.json")
+.then(r=>r.json())
+.then(data=>{
+    const rows = document.getElementById("rows");
+    rows.innerHTML = "";
+    data.reverse().forEach(r=>{
+        rows.innerHTML += `
+        <tr>
+        <td>${r.name}</td>
+        <td>${r.mark}/100</td>
+        <td>${r.time}</td>
+        </tr>`;
+    });
+});
+}
+loadResults();
+</script>
+</body>
+</html>
